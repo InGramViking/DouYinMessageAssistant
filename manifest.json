@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "抖音消息助手",
+  "version": "0.1.1",
+  "description": "抖音网页版消息消息提醒与快捷回复：图标徽标显示未读消息，弹窗内会话列表、直接回复、引用回复、视频/图文分享跳转查看。",
+  "minimum_chrome_version": "111",
+  "action": {
+    "default_title": "抖音消息助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "tabs", "alarms", "cookies"],
+  "host_permissions": [
+    "https://www.douyin.com/*",
+    "https://imapi.douyin.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": ["shared/bridge.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": [
+        "shared/protocol2.js",
+        "content/protobuf.js",
+        "content/dom.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

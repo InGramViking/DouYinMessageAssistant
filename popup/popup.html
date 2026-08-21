@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>抖音消息助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ── 会话列表视图 ── -->
+    <div id="view-list" class="view">
+      <header class="header">
+        <h1>抖音消息</h1>
+        <div class="header-actions">
+          <button id="btn-mark-all-read" class="icon-btn" title="全部标记已读">✓</button>
+          <button id="btn-refresh" class="icon-btn" title="刷新">⟳</button>
+        </div>
+      </header>
+      <div id="list-status" class="status" hidden></div>
+      <ul id="conv-list" class="conv-list"></ul>
+      <div id="list-empty" class="empty" hidden>
+        <p>暂无会话</p>
+        <p class="empty-sub">请打开 douyin.com/chat 页面并保持登录</p>
+      </div>
+    </div>
+
+    <!-- ── 会话详情视图 ── -->
+    <div id="view-detail" class="view" hidden>
+      <header class="header">
+        <button id="btn-back" class="icon-btn" title="返回">‹</button>
+        <h1 id="detail-title">会话</h1>
+        <span id="detail-badge" class="detail-badge" hidden>会话中</span>
+        <div class="header-actions">
+          <button id="btn-detail-refresh" class="icon-btn" title="刷新消息">⟳</button>
+        </div>
+      </header>
+      <div id="msg-list" class="msg-list"></div>
+      <div id="detail-status" class="status" hidden></div>
+      <div class="composer">
+        <div class="composer-row">
+          <textarea id="composer-input" placeholder="输入消息，回车发送" rows="1"></textarea>
+          <button id="btn-send" class="send-btn">发送</button>
+        </div>
+        <div id="send-status" class="send-status" hidden></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/protocol2.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

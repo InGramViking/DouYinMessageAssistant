@@ -1,0 +1,14 @@
+# 依赖（仅 MCP 测试用，扩展运行不需要）
+node_modules/
+package.json
+package-lock.json
+
+# 系统/编辑器
+.DS_Store
+*.log
+
+# 本地mcp配置文件
+.mcp.json
+
+# claude
+.claude
